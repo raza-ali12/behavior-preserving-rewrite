@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "behavior-preserving-rewrite"
+version = "0.1.0"
+description = "RL environment for evaluating models on API rewrites that must preserve exact observable behavior"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-timeout>=2.1",
+]
+
+[project.scripts]
+bpr-eval = "behavior_rewrite_env.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
